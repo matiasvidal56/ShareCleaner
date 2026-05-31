@@ -18,11 +18,12 @@ The application serves as a bridge between the system share intent and the final
 1. Receive `ACTION_SEND` intent.
 2. Initialize `UrlCleaner` with application context.
 3. Process extracted text through the cleaning engine.
-4. Generate a new `ACTION_SEND` intent with sanitized data.
-5. Launch system chooser excluding the `ShareActivity` component.
+4. Extract sanitized URL from the `CleanResult` object.
+5. Generate a new `ACTION_SEND` intent with sanitized data.
+6. Launch system chooser excluding the `ShareActivity` component.
 
 ## Dependencies
-- **UrlCleanerEngine**: v1.0.0 via JitPack.
+- **UrlCleanerEngine**: v1.1.0 via JitPack.
 
 ## License
 This project is licensed under the MIT License.

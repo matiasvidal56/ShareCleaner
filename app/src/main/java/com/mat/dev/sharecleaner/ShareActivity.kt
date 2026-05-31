@@ -2,10 +2,9 @@ package com.mat.dev.sharecleaner
 
 import android.content.ComponentName
 import android.content.Intent
-import android.os.Build
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
-import com.mat.dev.urlcleaner.core.UrlCleaner // URL cleaning engine
+import com.mat.dev.urlcleaner.core.UrlCleaner
 
 class ShareActivity : AppCompatActivity() {
 
@@ -18,11 +17,13 @@ class ShareActivity : AppCompatActivity() {
         if (intent?.action == Intent.ACTION_SEND) {
             val sharedText = intent.getStringExtra(Intent.EXTRA_TEXT) ?: ""
 
-            // Clean the shared text using the library
-            val cleanedText = UrlCleaner.clean(sharedText)
+            if (sharedText.isNotBlank()) {
+                // Now UrlCleaner.clean returns a CleanResult object
+                val result = UrlCleaner.clean(sharedText)
 
-            // Re-launch the share sheet with the cleaned text
-            startReShareIntent(cleanedText)
+                // Use the sanitized URL from the result
+                startReShareIntent(result.url)
+            }
         }
 
         // Finish the activity to remain invisible to the user
@@ -43,6 +44,7 @@ class ShareActivity : AppCompatActivity() {
         val selfComponent = ComponentName(packageName, this.javaClass.name)
         chooser.putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(selfComponent))
 
+        // Important: Use FLAG_ACTIVITY_NEW_TASK because we are calling finish() immediately
         chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         startActivity(chooser)
     }
