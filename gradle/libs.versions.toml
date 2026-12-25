@@ -8,7 +8,9 @@ appcompat = "1.7.1"
 material = "1.14.0"
 activityKtx = "1.13.0"
 constraintlayout = "2.2.1"
-urlCleaner = "v1.1.0"
+# Temporary pre-release test dependency: UrlCleanerEngine PR #1 commit.
+# Change to "v1.2.0" after that engine release is tagged.
+urlCleaner = "b096978c7998a33a2f3dca08df17634b28c220b1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -23,4 +25,3 @@ url-cleaner-engine = { group = "com.github.matiasvidal56", name = "UrlCleanerEng
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-
